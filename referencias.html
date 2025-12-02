@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referências - MySQL Academy</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-database"></i>
+                <a href="index.html">MySQL Academy</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html#home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="index.html#aulas"><i class="fas fa-graduation-cap"></i> Aulas</a></li>
+                <li><a href="playground.html"><i class="fas fa-code"></i> Playground</a></li>
+                <li><a href="exercicios.html"><i class="fas fa-pen-to-square"></i> Exercícios</a></li>
+                <li><a href="referencias.html" class="active"><i class="fas fa-book"></i> Referências</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="referencias" class="section">
+            <h1 class="section-title">📚 Referências e Recursos</h1>
+            <p class="section-subtitle">Materiais complementares para aprofundar seus conhecimentos em MySQL</p>
+            
+            <div class="referencias-grid">
+                <!-- Documentação Oficial -->
+                <div class="referencia-card">
+                    <div class="referencia-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Documentação Oficial</h3>
+                    <p>Acesse a documentação completa do MySQL para referência detalhada de comandos e funções.</p>
+                    <a href="https://dev.mysql.com/doc/" target="_blank" class="btn btn-outline">
+                        Acessar Documentação <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <!-- Tutoriais em Vídeo -->
+                <div class="referencia-card">
+                    <div class="referencia-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3>Tutoriais em Vídeo</h3>
+                    <p>Playlist completa de tutoriais em vídeo para aprender MySQL do básico ao avançado.</p>
+                    <a href="https://www.youtube.com/results?search_query=mysql+tutorial+portugues" target="_blank" class="btn btn-outline">
+                        Assistir Tutoriais <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <!-- Cheat Sheet -->
+                <div class="referencia-card">
+                    <div class="referencia-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Cheat Sheet MySQL</h3>
+                    <p>Baixe um guia de referência rápida com os principais comandos e funções do MySQL.</p>
+                    <a href="https://www.mysqltutorial.org/mysql-cheat-sheet.aspx" target="_blank" class="btn btn-outline">
+                        Baixar Cheat Sheet <i class="fas fa-download"></i>
+                    </a>
+                </div>
+
+                <!-- Fórum da Comunidade -->
+                <div class="referencia-card">
+                    <div class="referencia-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Fórum da Comunidade</h3>
+                    <p>Participe da comunidade de desenvolvedores MySQL, tire dúvidas e compartilhe conhecimento.</p>
+                    <a href="https://forums.mysql.com/" target="_blank" class="btn btn-outline">
+                        Acessar Fórum <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <!-- Livros Recomendados -->
+                <div class="referencia-card">
+                    <div class="referencia-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Livros Recomendados</h3>
+                    <ul class="lista-referencias">
+                        <li>"MySQL Cookbook" - Paul DuBois</li>
+                        <li>"High Performance MySQL" - Baron Schwartz</li>
+                        <li>"MySQL 8 Query Performance Tuning" - Jesper Wisborg Krogh</li>
+                    </ul>
+                </div>
+
+                <!-- Ferramentas Úteis -->
+                <div class="referencia-card">
+                    <div class="referencia-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Ferramentas Úteis</h3>
+                    <ul class="lista-referencias">
+                        <li><a href="https://www.mysql.com/products/workbench/" target="_blank">MySQL Workbench</a> - IDE visual para desenvolvimento de bancos de dados</li>
+                        <li><a href="https://www.phpmyadmin.net/" target="_blank">phpMyAdmin</a> - Gerenciador web para MySQL</li>
+                        <li><a href="https://dbeaver.io/" target="_blank">DBeaver</a> - Cliente universal de banco de dados</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glossario">
+                <h2 class="section-subtitle">📖 Glossário de Termos Técnicos</h2>
+                <div class="glossario-grid">
+                    <div class="termo">
+                        <h4>DDL (Data Definition Language)</h4>
+                        <p>Linguagem de Definição de Dados - Comandos para criar, modificar e excluir estruturas de banco de dados (CREATE, ALTER, DROP).</p>
+                    </div>
+                    <div class="termo">
+                        <h4>DML (Data Manipulation Language)</h4>
+                        <p>Linguagem de Manipulação de Dados - Comandos para manipular dados nas tabelas (SELECT, INSERT, UPDATE, DELETE).</p>
+                    </div>
+                    <div class="termo">
+                        <h4>Índice</h4>
+                        <p>Estrutura que melhora a velocidade das operações em uma tabela, criando uma referência ordenada aos dados.</p>
+                    </div>
+                    <div class="termo">
+                        <h4>Transação</h4>
+                        <p>Sequência de operações que são tratadas como uma única unidade lógica de trabalho.</p>
+                    </div>
+                    <div class="termo">
+                        <h4>Chave Estrangeira</h4>
+                        <p>Campo (ou conjunto de campos) em uma tabela que se refere à chave primária de outra tabela.</p>
+                    </div>
+                    <div class="termo">
+                        <h4>View</h4>
+                        <p>Consulta SQL armazenada no banco de dados que pode ser referenciada como uma tabela virtual.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dicas-avancadas">
+                <h2 class="section-subtitle">💡 Dicas Avançadas</h2>
+                <div class="dicas-grid">
+                    <div class="dica">
+                        <h4>Otimização de Consultas</h4>
+                        <ul>
+                            <li>Use EXPLAIN para analisar o plano de execução das consultas</li>
+                            <li>Evite SELECT * - liste apenas as colunas necessárias</li>
+                            <li>Use índices em colunas frequentemente usadas em cláusulas WHERE e JOIN</li>
+                        </ul>
+                    </div>
+                    <div class="dica">
+                        <h4>Boas Práticas</h4>
+                        <ul>
+                            <li>Use nomes descritivos para tabelas e colunas</li>
+                            <li>Documente seu esquema de banco de dados</li>
+                            <li>Faça backup regularmente dos seus bancos de dados</li>
+                        </ul>
+                    </div>
+                    <div class="dica">
+                        <h4>Segurança</h4>
+                        <ul>
+                            <li>Use prepared statements para evitar injeção SQL</li>
+                            <li>Conceda apenas as permissões necessárias aos usuários</li>
+                            <li>Mantenha seu servidor MySQL atualizado</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 MySQL Academy. Todos os direitos reservados.</p>
+            <div class="social-links">
+                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

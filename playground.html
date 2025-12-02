@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playground SQL - MySQL Academy</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- CodeMirror -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/sql/sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/sql-hint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/show-hint.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/show-hint.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-database"></i>
+                <a href="index.html">MySQL Academy</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html#home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="index.html#aulas"><i class="fas fa-graduation-cap"></i> Aulas</a></li>
+                <li><a href="playground.html" class="active"><i class="fas fa-code"></i> Playground</a></li>
+                <li><a href="exercicios.html"><i class="fas fa-pen-to-square"></i> Exercícios</a></li>
+                <li><a href="referencias.html"><i class="fas fa-book"></i> Referências</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="playground" class="section">
+            <div class="playground-header">
+                <h1 class="section-title">💻 Playground SQL</h1>
+                <p class="section-subtitle">Teste suas consultas SQL em um ambiente interativo.</p>
+                
+                <div class="playground-actions">
+                    <div class="btn-group">
+                        <button id="btn-executar" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Executar (Ctrl+Enter)
+                        </button>
+                        <button id="btn-limpar" class="btn btn-outline">
+                            <i class="fas fa-trash-alt"></i> Limpar
+                        </button>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button id="btn-template" class="btn btn-outline dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-file-code"></i> Carregar Template
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" data-template="select">SELECT Básico</a></li>
+                            <li><a class="dropdown-item" href="#" data-template="joins">JOINs</a></li>
+                            <li><a class="dropdown-item" href="#" data-template="subquery">Subconsultas</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" data-template="ddl">Criar Tabelas</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="playground-container">
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <span><i class="fas fa-code"></i> Editor SQL</span>
+                        <div class="editor-actions">
+                            <button id="btn-formatar" class="btn-icon" title="Formatar Código">
+                                <i class="fas fa-indent"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="sql-editor">-- Digite sua consulta SQL aqui
+-- Use Ctrl+Enter para executar
+
+SELECT 'Olá, MySQL!' AS mensagem;</textarea>
+                </div>
+
+                <div class="resultado-container">
+                    <div class="resultado-header">
+                        <span><i class="fas fa-table"></i> Resultado</span>
+                        <div class="resultado-actions">
+                            <span id="query-time" class="badge"></span>
+                            <span id="row-count" class="badge"></span>
+                            <button id="btn-exportar" class="btn-icon" title="Exportar Resultados">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="resultado" class="resultado-tabela">
+                        <div class="empty-state">
+                            <i class="fas fa-database"></i>
+                            <p>Execute uma consulta para ver os resultados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabelas-disponiveis">
+                <h3><i class="fas fa-table"></i> Tabelas Disponíveis</h3>
+                <div class="tabelas-grid">
+                    <div class="tabela-card">
+                        <div class="tabela-header">
+                            <h4>clientes</h4>
+                            <button class="btn-icon btn-visualizar" data-tabela="clientes">
+                                <i class="fas fa-eye"></i> Visualizar
+                            </button>
+                        </div>
+                        <div class="tabela-colunas">
+                            <div>id <span class="tipo">INT</span></div>
+                            <div>nome <span class="tipo">VARCHAR(100)</span></div>
+                            <div>email <span class="tipo">VARCHAR(100)</span></div>
+                            <div>telefone <span class="tipo">VARCHAR(20)</span></div>
+                        </div>
+                    </div>
+
+                    <div class="tabela-card">
+                        <div class="tabela-header">
+                            <h4>pedidos</h4>
+                            <button class="btn-icon btn-visualizar" data-tabela="pedidos">
+                                <i class="fas fa-eye"></i> Visualizar
+                            </button>
+                        </div>
+                        <div class="tabela-colunas">
+                            <div>id <span class="tipo">INT</span></div>
+                            <div>cliente_id <span class="tipo">INT</span></div>
+                            <div>data_pedido <span class="tipo">DATE</span></div>
+                            <div>valor_total <span class="tipo">DECIMAL(10,2)</span></div>
+                        </div>
+                    </div>
+
+                    <div class="tabela-card">
+                        <div class="tabela-header">
+                            <h4>produtos</h4>
+                            <button class="btn-icon btn-visualizar" data-tabela="produtos">
+                                <i class="fas fa-eye"></i> Visualizar
+                            </button>
+                        </div>
+                        <div class="tabela-colunas">
+                            <div>id <span class="tipo">INT</span></div>
+                            <div>nome <span class="tipo">VARCHAR(100)</span></div>
+                            <div>preco <span class="tipo">DECIMAL(10,2)</span></div>
+                            <div>estoque <span class="tipo">INT</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 MySQL Academy. Todos os direitos reservados.</p>
+            <div class="social-links">
+                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Inicialização do CodeMirror
+        const editor = CodeMirror.fromTextArea(document.getElementById('sql-editor'), {
+            mode: 'text/x-sql',
+            theme: 'dracula',
+            lineNumbers: true,
+            lineWrapping: true,
+            indentWithTabs: true,
+            smartIndent: true,
+            matchBrackets: true,
+            autofocus: true,
+            extraKeys: {
+                'Ctrl-Enter': executeQuery,
+                'Ctrl-\'': function(cm) {
+                    cm.execCommand('selectAll');
+                    cm.execCommand('commentSelection');
+                }
+            }
+        });
+
+        // Configuração do auto-complete
+        editor.on('inputRead', function(instance) {
+            if (!instance.state.completionActive && /[\w\.]$/.test(instance.getLine(instance.getCursor().line).substring(0, instance.getCursor().ch))) {
+                CodeMirror.commands.autocomplete(instance);
+            }
+        });
+
+        // Função para executar a consulta
+        function executeQuery() {
+            const query = editor.getValue();
+            if (!query.trim()) {
+                showResult('Por favor, digite uma consulta SQL para executar.');
+                return;
+            }
+
+            // Simulação de execução de consulta
+            const startTime = performance.now();
+            
+            // Aqui você pode adicionar a lógica real para executar a consulta no backend
+            // Por enquanto, vamos simular uma resposta
+            setTimeout(() => {
+                const endTime = performance.now();
+                const executionTime = (endTime - startTime).toFixed(2);
+                
+                // Simulando resultado de uma consulta SELECT
+                if (query.toUpperCase().includes('SELECT')) {
+                    // Exemplo de dados simulados
+                    const data = [
+                        { mensagem: 'Olá, MySQL!' },
+                        { mensagem: 'Consulta executada com sucesso!' },
+                        { mensagem: `${Math.floor(Math.random() * 100)} registros encontrados` }
+                    ];
+                    
+                    displayResults(data, executionTime);
+                } else {
+                    // Para outros tipos de consulta (INSERT, UPDATE, DELETE, etc.)
+                    showResult(`Consulta executada com sucesso em ${executionTime}ms.`, 'success');
+                }
+            }, 300);
+        }
+
+        // Função para exibir resultados em formato de tabela
+        function displayResults(data, executionTime) {
+            if (!data || data.length === 0) {
+                showResult('Nenhum resultado encontrado.');
+                return;
+            }
+
+            const container = document.getElementById('resultado');
+            const table = document.createElement('table');
+            const thead = document.createElement('thead');
+            const tbody = document.createElement('tbody');
+            
+            // Cabeçalho da tabela
+            const headerRow = document.createElement('tr');
+            Object.keys(data[0]).forEach(key => {
+                const th = document.createElement('th');
+                th.textContent = key;
+                headerRow.appendChild(th);
+            });
+            thead.appendChild(headerRow);
+            
+            // Linhas da tabela
+            data.forEach(row => {
+                const tr = document.createElement('tr');
+                Object.values(row).forEach(value => {
+                    const td = document.createElement('td');
+                    td.textContent = value !== null ? value : 'NULL';
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            
+            table.appendChild(thead);
+            table.appendChild(tbody);
+            
+            // Limpa o container e adiciona a tabela
+            container.innerHTML = '';
+            container.appendChild(table);
+            
+            // Atualiza as informações da consulta
+            document.getElementById('query-time').textContent = `${executionTime}ms`;
+            document.getElementById('row-count').textContent = `${data.length} linhas`;
+        }
+
+        // Função para exibir mensagens de resultado
+        function showResult(message, type = 'info') {
+            const container = document.getElementById('resultado');
+            container.innerHTML = `
+                <div class="alert alert-${type}">
+                    <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    ${message}
+                </div>
+            `;
+        }
+
+        // Event Listeners
+        document.getElementById('btn-executar').addEventListener('click', executeQuery);
+        
+        document.getElementById('btn-limpar').addEventListener('click', () => {
+            editor.setValue('');
+            document.getElementById('resultado').innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-database"></i>
+                    <p>Execute uma consulta para ver os resultados</p>
+                </div>
+            `;
+            document.getElementById('query-time').textContent = '';
+            document.getElementById('row-count').textContent = '';
+        });
+
+        // Carregar templates
+        document.querySelectorAll('[data-template]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const template = e.target.getAttribute('data-template');
+                let sql = '';
+                
+                switch(template) {
+                    case 'select':
+                        sql = '-- Consulta SELECT básica\n' +
+                              'SELECT * FROM clientes\n' +
+                              'WHERE ativo = 1\n' +
+                              'ORDER BY nome ASC\n' +
+                              'LIMIT 10;';
+                        break;
+                    case 'joins':
+                        sql = '-- Consulta com JOIN\n' +
+                              'SELECT c.nome, p.*\n' +
+                              'FROM clientes c\n' +
+                              'JOIN pedidos p ON c.id = p.cliente_id\n' +
+                              'WHERE p.data_pedido >= CURRENT_DATE - INTERVAL 30 DAY;';
+                        break;
+                    case 'subquery':
+                        sql = '-- Subconsulta\n' +
+                              'SELECT nome, email\n' +
+                              'FROM clientes\n' +
+                              'WHERE id IN (\n' +
+                              '    SELECT DISTINCT cliente_id\n' +
+                              '    FROM pedidos\n' +
+                              '    WHERE valor_total > 1000\n' +
+                              ');';
+                        break;
+                    case 'ddl':
+                        sql = '-- Criar tabela de exemplo\n' +
+                              'CREATE TABLE IF NOT EXISTS clientes (\n' +
+                              '    id INT AUTO_INCREMENT PRIMARY KEY,\n' +
+                              '    nome VARCHAR(100) NOT NULL,\n' +
+                              '    email VARCHAR(100) UNIQUE,\n' +
+                              '    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n' +
+                              '    ativo BOOLEAN DEFAULT true\n' +
+                              ');';
+                        break;
+                }
+                
+                editor.setValue(sql);
+            });
+        });
+
+        // Visualizar tabela
+        document.querySelectorAll('.btn-visualizar').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const tabela = e.target.closest('.btn-visualizar').getAttribute('data-tabela');
+                editor.setValue(`-- Visualizando os primeiros 10 registros da tabela ${tabela}\n` +
+                               `SELECT * FROM ${tabela} LIMIT 10;`);
+                executeQuery();
+            });
+        });
+
+        // Formatar código SQL
+        document.getElementById('btn-formatar').addEventListener('click', () => {
+            // Implementação básica de formatação
+            let sql = editor.getValue();
+            
+            // Palavras-chave em maiúsculas
+            const keywords = ['SELECT', 'FROM', 'WHERE', 'JOIN', 'INNER JOIN', 'LEFT JOIN', 'RIGHT JOIN',
+                             'GROUP BY', 'ORDER BY', 'HAVING', 'LIMIT', 'OFFSET', 'AS', 'ON', 'AND', 'OR',
+                             'INSERT INTO', 'UPDATE', 'DELETE FROM', 'CREATE TABLE', 'ALTER TABLE', 'DROP TABLE'];
+            
+            keywords.forEach(keyword => {
+                const regex = new RegExp(`\\b${keyword}\\b`, 'gi');
+                sql = sql.replace(regex, keyword.toUpperCase());
+            });
+            
+            // Indentação básica
+            let indent = 0;
+            const lines = sql.split('\n');
+            const formattedLines = [];
+            
+            for (let i = 0; i < lines.length; i++) {
+                let line = lines[i].trim();
+                
+                // Diminui a indentação antes de fechar blocos
+                if (line.endsWith(';') || line.endsWith(')') || line.toUpperCase().startsWith('FROM') || 
+                    line.toUpperCase().startsWith('WHERE') || line.toUpperCase().startsWith('ORDER BY') || 
+                    line.toUpperCase().startsWith('GROUP BY') || line.toUpperCase().startsWith('HAVING') ||
+                    line.toUpperCase().startsWith('LIMIT')) {
+                    indent = Math.max(0, indent - 1);
+                }
+                
+                // Aplica a indentação
+                if (line) {
+                    formattedLines.push('    '.repeat(indent) + line);
+                } else {
+                    formattedLines.push('');
+                }
+                
+                // Aumenta a indentação após abrir blocos
+                if (line.endsWith('(') || line.endsWith('WHERE') || line.endsWith('JOIN') || 
+                    line.endsWith('SELECT') || line.endsWith('FROM') || line.endsWith('AND') || 
+                    line.endsWith('OR')) {
+                    indent++;
+                }
+            }
+            
+            editor.setValue(formattedLines.join('\n'));
+        });
+    </script>
+</body>
+</html>

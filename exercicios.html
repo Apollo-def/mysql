@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercícios de MySQL - MySQL Academy</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-database"></i>
+                <a href="index.html" class="logo-link">MySQL Academy</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html#home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="index.html#aulas"><i class="fas fa-graduation-cap"></i> Aulas</a></li>
+                <li><a href="exercicios.html" class="active"><i class="fas fa-pen-to-square"></i> Exercícios</a></li>
+            </ul>
+            <div class="user-menu">
+                <span class="user-score" id="user-score">
+                    <i class="fas fa-trophy"></i> 0 pontos
+                </span>
+                <button class="btn btn-sm" id="reset-progress">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+            <div class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="exercicios-container">
+        <!-- Header com Estatísticas -->
+        <header class="exercicios-header">
+            <div class="header-content">
+                <h1><i class="fas fa-pen-to-square"></i> Exercícios Práticos</h1>
+                <p class="subtitle">Aprimore suas habilidades com desafios reais de MySQL</p>
+                
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <span class="stat-value" id="completed-count">0</span>
+                            <span class="stat-label">Concluídos</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <span class="stat-value" id="total-points">0</span>
+                            <span class="stat-label">Pontos</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <span class="stat-value" id="total-time">0</span>
+                            <span class="stat-label">Minutos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Filtros e Busca -->
+        <section class="filters-section">
+            <div class="filters-grid">
+                <!-- Filtro por Dificuldade -->
+                <div class="filter-group">
+                    <h3><i class="fas fa-filter"></i> Dificuldade</h3>
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-filter="all">Todos</button>
+                        <button class="filter-btn" data-filter="facil">
+                            <span class="difficulty-badge facil">Fácil</span>
+                        </button>
+                        <button class="filter-btn" data-filter="medio">
+                            <span class="difficulty-badge medio">Médio</span>
+                        </button>
+                        <button class="filter-btn" data-filter="dificil">
+                            <span class="difficulty-badge dificil">Difícil</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filtro por Tópico -->
+                <div class="filter-group">
+                    <h3><i class="fas fa-tags"></i> Tópico</h3>
+                    <div class="filter-options">
+                        <button class="filter-btn" data-topic="all">Todos</button>
+                        <button class="filter-btn" data-topic="select">SELECT</button>
+                        <button class="filter-btn" data-topic="joins">JOINs</button>
+                        <button class="filter-btn" data-topic="subqueries">Subconsultas</button>
+                        <button class="filter-btn" data-topic="ddl">DDL</button>
+                        <button class="filter-btn" data-topic="dml">DML</button>
+                    </div>
+                </div>
+
+                <!-- Filtro por Status -->
+                <div class="filter-group">
+                    <h3><i class="fas fa-chart-line"></i> Status</h3>
+                    <div class="filter-options">
+                        <button class="filter-btn" data-status="all">Todos</button>
+                        <button class="filter-btn" data-status="completed">
+                            <i class="fas fa-check"></i> Concluídos
+                        </button>
+                        <button class="filter-btn" data-status="pending">
+                            <i class="fas fa-clock"></i> Pendentes
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Busca -->
+            <div class="search-box">
+                <div class="search-input">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-exercises" placeholder="Buscar exercícios por palavra-chave...">
+                    <button class="clear-search" id="clear-search">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="sort-options">
+                    <select id="sort-exercises">
+                        <option value="difficulty">Ordenar por: Dificuldade</option>
+                        <option value="points">Ordenar por: Pontos</option>
+                        <option value="alphabetical">Ordenar por: A-Z</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid de Exercícios -->
+        <section class="exercicios-grid-section">
+            <h2><i class="fas fa-list-ol"></i> Lista de Exercícios</h2>
+            <p class="section-info" id="exercises-count">Mostrando 0 de 0 exercícios</p>
+            
+            <div class="exercicios-grid" id="exercicios-grid">
+                <!-- Exercícios serão carregados via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Modal de Exercício -->
+        <div id="exercise-modal" class="modal">
+            <div class="modal-content exercise-modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        <h3 id="exercise-title"></h3>
+                        <div class="exercise-meta" id="exercise-meta"></div>
+                    </div>
+                    <button class="modal-close" onclick="closeExerciseModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="exercise-content">
+                        <!-- Esquerda: Descrição e Banco de Dados -->
+                        <div class="exercise-left">
+                            <div class="exercise-description">
+                                <h4><i class="fas fa-question-circle"></i> Descrição</h4>
+                                <div id="exercise-description"></div>
+                            </div>
+                            
+                            <div class="database-schema">
+                                <h4><i class="fas fa-database"></i> Esquema do Banco</h4>
+                                <div id="database-schema"></div>
+                            </div>
+                            
+                            <div class="exercise-hints">
+                                <h4><i class="fas fa-lightbulb"></i> Dicas</h4>
+                                <ul id="exercise-hints"></ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Direita: Editor e Resultados -->
+                        <div class="exercise-right">
+                            <div class="exercise-editor">
+                                <div class="editor-header">
+                                    <h4><i class="fas fa-code"></i> Seu Código</h4>
+                                    <div class="editor-tools">
+                                        <button class="tool-btn" onclick="formatCode()" title="Formatar código">
+                                            <i class="fas fa-indent"></i>
+                                        </button>
+                                        <button class="tool-btn" onclick="clearEditor()" title="Limpar editor">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                        <button class="tool-btn" onclick="loadTemplate()" title="Carregar template">
+                                            <i class="fas fa-file-code"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="code-editor">
+                                    <pre><code class="sql" id="code-editor" contenteditable="true">-- Digite seu código SQL aqui
+-- Use Ctrl+Enter para executar</code></pre>
+                                </div>
+                                <div class="editor-actions">
+                                    <button class="btn btn-primary" onclick="executeExercise()">
+                                        <i class="fas fa-play"></i> Executar
+                                    </button>
+                                    <button class="btn btn-outline" onclick="showSolution()">
+                                        <i class="fas fa-eye"></i> Ver Solução
+                                    </button>
+                                    <button class="btn btn-success" onclick="submitExercise()">
+                                        <i class="fas fa-paper-plane"></i> Submeter
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="exercise-results">
+                                <div class="results-header">
+                                    <h4><i class="fas fa-table"></i> Resultados</h4>
+                                    <div class="results-info">
+                                        <span id="rows-count">0 linhas</span>
+                                        <span id="execution-time">0ms</span>
+                                    </div>
+                                </div>
+                                <div class="results-container">
+                                    <div id="exercise-results" class="empty-results">
+                                        <i class="fas fa-code"></i>
+                                        <p>Execute o código para ver os resultados</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="exercise-feedback">
+                                    <div id="exercise-feedback"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <div class="exercise-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="current-exercise">1</span> de <span id="total-exercises">0</span>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-outline" onclick="prevExercise()">
+                            <i class="fas fa-arrow-left"></i> Anterior
+                        </button>
+                        <button class="btn btn-outline" onclick="nextExercise()">
+                            Próximo <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="btn btn-primary" onclick="markAsCompleted()">
+                            <i class="fas fa-check"></i> Marcar como Concluído
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Solução -->
+        <div id="solution-modal" class="modal">
+            <div class="modal-content solution-modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-lightbulb"></i> Solução do Exercício</h3>
+                    <button class="modal-close" onclick="closeSolutionModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="solution-content">
+                        <div class="solution-explanation">
+                            <h4>Explicação Passo a Passo:</h4>
+                            <div id="solution-steps"></div>
+                        </div>
+                        <div class="solution-code">
+                            <h4>Código da Solução:</h4>
+                            <pre><code class="sql" id="solution-code"></code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" onclick="applySolution()">
+                        <i class="fas fa-clipboard"></i> Copiar Solução
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-database"></i> MySQL Academy</h3>
+                <p>Aprenda SQL de forma prática e interativa</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Recursos</h4>
+                <a href="index.html#aulas">Aulas</a>
+                <a href="playground.html">Playground</a>
+                <a href="exercicios.html">Exercícios</a>
+                <a href="referencias.html">Referências</a>
+                <a href="quiz.html">Quiz</a>
+            </div>
+            <div class="footer-section">
+                <h4>Suporte</h4>
+                <a href="#">FAQ</a>
+                <a href="#">Contato</a>
+                <a href="#">Reportar Bug</a>
+                <a href="#">Sugerir Exercício</a>
+            </div>
+            <div class="footer-section">
+                <h4>Estatísticas</h4>
+                <div class="footer-stats">
+                    <div class="footer-stat">
+                        <i class="fas fa-users"></i>
+                        <span id="total-users">1,234</span> alunos
+                    </div>
+                    <div class="footer-stat">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="total-solved">5,678</span> exercícios resolvidos
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 MySQL Academy. Todos os direitos reservados.</p>
+            <p>Projeto educacional para aprendizado de MySQL</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Inicializar highlight.js
+        hljs.highlightAll();
+    </script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySQL Academy - Aprenda SQL do Zero</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navegação -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-database"></i>
+                <span>MySQL Academy</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html#home" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="index.html#aulas"><i class="fas fa-graduation-cap"></i> Aulas</a></li>
+                <li><a href="playground.html"><i class="fas fa-code"></i> Playground</a></li>
+                <li><a href="exercicios.html"><i class="fas fa-pen-to-square"></i> Exercícios</a></li>
+                <li><a href="referencias.html"><i class="fas fa-book"></i> Referências</a></li>
+                <li><a href="index.html#quiz"><i class="fas fa-question-circle"></i> Quiz</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1><span class="highlight">Domine MySQL</span> do Zero ao Avançado</h1>
+            <p class="subtitle">Aprenda SQL na prática com exemplos interativos, playground de código e exercícios reais</p>
+            <div class="cta-buttons">
+                <a href="index.html#aulas" class="btn btn-primary">
+                    <i class="fas fa-play"></i> Começar Aulas
+                </a>
+                <a href="playground.html" class="btn btn-secondary">
+                    <i class="fas fa-terminal"></i> Testar SQL Agora
+                </a>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>15+ Aulas Práticas</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-code"></i>
+                    <span>50+ Exemplos de Código</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <span>30+ Exercícios</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                    </div>
+                    <span class="code-filename">query.sql</span>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="comment">-- Exemplo de consulta SQL</span>
+<span class="keyword">SELECT</span> 
+    nome <span class="keyword">AS</span> <span class="string">'Cliente'</span>,
+    email,
+    data_cadastro
+<span class="keyword">FROM</span> clientes
+<span class="keyword">WHERE</span> ativo = <span class="number">1</span>
+<span class="keyword">ORDER BY</span> data_cadastro <span class="keyword">DESC</span>
+<span class="keyword">LIMIT</span> <span class="number">10</span>;</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aulas -->
+    <section id="aulas" class="section">
+        <h2 class="section-title">📚 Aulas Interativas</h2>
+        <p class="section-subtitle">Aprenda passo a passo com exemplos práticos</p>
+        
+        <div class="aulas-container">
+            <!-- Módulo 1 -->
+            <div class="modulo">
+                <div class="modulo-header">
+                    <span class="modulo-numero">Módulo 1</span>
+                    <h3>Fundamentos do MySQL</h3>
+                    <p class="modulo-desc">Conceitos básicos e primeiros comandos</p>
+                </div>
+                <div class="aulas-grid">
+                    <!-- Aula 1 -->
+                    <div class="aula-card" data-aula="1">
+                        <div class="aula-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h4>Aula 1: Introdução ao MySQL</h4>
+                        <p>O que é MySQL, instalação e primeiros passos</p>
+                        <div class="aula-meta">
+                            <span><i class="fas fa-clock"></i> 15 min</span>
+                            <span><i class="fas fa-star"></i> Iniciante</span>
+                        </div>
+                        <button class="btn-aula" onclick="abrirAula(1)">
+                            <i class="fas fa-play-circle"></i> Assistir
+                        </button>
+                    </div>
+
+                    <!-- Aula 2 - Tipos Primitivos -->
+                    <div class="aula-card" data-aula="2">
+                        <div class="aula-icon">
+                            <i class="fas fa-list-ol"></i>
+                        </div>
+                        <h4>Aula 2: Tipos Primitivos</h4>
+                        <p>Todos os tipos de dados MySQL com exemplos</p>
+                        <div class="aula-meta">
+                            <span><i class="fas fa-clock"></i> 25 min</span>
+                            <span><i class="fas fa-star"></i> Iniciante</span>
+                        </div>
+                        <button class="btn-aula" onclick="abrirAula(2)">
+                            <i class="fas fa-play-circle"></i> Assistir
+                        </button>
+                    </div>
+
+                    <!-- Aula 3 -->
+                    <div class="aula-card" data-aula="3">
+                        <div class="aula-icon">
+                            <i class="fas fa-table"></i>
+                        </div>
+                        <h4>Aula 3: CREATE TABLE</h4>
+                        <p>Criando tabelas e definindo estruturas</p>
+                        <div class="aula-meta">
+                            <span><i class="fas fa-clock"></i> 20 min</span>
+                            <span><i class="fas fa-star"></i> Iniciante</span>
+                        </div>
+                        <button class="btn-aula" onclick="abrirAula(3)">
+                            <i class="fas fa-play-circle"></i> Assistir
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 2: Consultas Avançadas -->
+            <div class="modulo">
+                <div class="modulo-header">
+                    <span class="modulo-numero">Módulo 2</span>
+                    <h3>Consultas Avançadas</h3>
+                    <p class="modulo-desc">Domine consultas complexas e relacionamentos</p>
+                </div>
+                <div class="aulas-grid">
+                    <!-- Aula 3 -->
+                    <div class="aula-card" data-aula="3">
+                        <div class="aula-icon">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <h4>Aula 3: JOINs e Relacionamentos</h4>
+                        <p>INNER, LEFT, RIGHT e FULL OUTER JOINs</p>
+                        <div class="aula-meta">
+                            <span><i class="fas fa-clock"></i> 30 min</span>
+                            <span><i class="fas fa-star"></i> Intermediário</span>
+                        </div>
+                        <button class="btn-aula" onclick="abrirAula(3)">
+                            <i class="fas fa-play-circle"></i> Assistir
+                        </button>
+                    </div>
+
+                    <!-- Aula 4 -->
+                    <div class="aula-card" data-aula="4">
+                        <div class="aula-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h4>Aula 4: Índices e Otimização</h4>
+                        <p>Melhore o desempenho das suas consultas</p>
+                        <div class="aula-meta">
+                            <span><i class="fas fa-clock"></i> 25 min</span>
+                            <span><i class="fas fa-star"></i> Intermediário</span>
+                        </div>
+                        <button class="btn-aula" onclick="abrirAula(4)">
+                            <i class="fas fa-play-circle"></i> Assistir
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 3: Programação em MySQL -->
+            <div class="modulo">
+                <div class="modulo-header">
+                    <span class="modulo-numero">Módulo 3</span>
+                    <h3>Programação em MySQL</h3>
+                    <p>Stored Procedures, Funções e Triggers</p>
+                </div>
+                <div class="aulas-grid">
+                    <!-- Aula 5 -->
+                    <div class="aula-card" data-aula="5">
+                        <div class="aula-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4>Aula 5: Stored Procedures</h4>
+                        <p>Crie lógica de negócios no banco de dados</p>
+                        <div class="aula-meta">
+                            <span><i class="fas fa-clock"></i> 35 min</span>
+                            <span><i class="fas fa-star"></i> Avançado</span>
+                        </div>
+                        <button class="btn-aula" onclick="abrirAula(5)">
+                            <i class="fas fa-play-circle"></i> Assistir
+                        </button>
+                    </div>
+
+                    <!-- Aula 6 -->
+                    <div class="aula-card" data-aula="6">
+                        <div class="aula-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h4>Aula 6: Transações</h4>
+                        <p>Controle de concorrência e ACID</p>
+                        <div class="aula-meta">
+                            <span><i class="fas fa-clock"></i> 30 min</span>
+                            <span><i class="fas fa-star"></i> Avançado</span>
+                        </div>
+                        <button class="btn-aula" onclick="abrirAula(6)">
+                            <i class="fas fa-play-circle"></i> Assistir
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal da Aula -->
+            <div id="modal-aula" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modal-titulo">Tipos Primitivos em MySQL</h3>
+                        <button class="modal-close" onclick="fecharModal()">&times;</button>
+                    </div>
+                    <div class="modal-body" id="modal-conteudo">
+                        <!-- Conteúdo será carregado via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Playground -->
+    <section id="playground" class="section bg-dark">
+        <h2 class="section-title">💻 Playground SQL</h2>
+        <p class="section-subtitle">Teste seus códigos em tempo real</p>
+        
+        <div class="playground-container">
+            <div class="editor-section">
+                <div class="editor-header">
+                    <h4><i class="fas fa-code"></i> Editor SQL</h4>
+                    <div class="editor-actions">
+                        <button onclick="executarSQL()" class="btn-run">
+                            <i class="fas fa-play"></i> Executar
+                        </button>
+                        <button onclick="limparEditor()" class="btn-clear">
+                            <i class="fas fa-trash"></i> Limpar
+                        </button>
+                        <button onclick="salvarCodigo()" class="btn-save">
+                            <i class="fas fa-save"></i> Salvar
+                        </button>
+                    </div>
+                </div>
+                <div class="editor-wrapper">
+                    <div id="sql-editor" class="sql-editor" contenteditable="true">
+-- Digite seu código SQL aqui
+-- Exemplo: Criar tabela de clientes
+CREATE TABLE IF NOT EXISTS clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(255) UNIQUE,
+    idade TINYINT UNSIGNED,
+    ativo BOOLEAN DEFAULT TRUE,
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Inserir dados
+INSERT INTO clientes (nome, email, idade) VALUES
+('João Silva', 'joao@email.com', 25),
+('Maria Santos', 'maria@email.com', 30);
+
+-- Consultar dados
+SELECT * FROM clientes WHERE ativo = 1;</div>
+                </div>
+                <div class="editor-templates">
+                    <h5>Modelos Rápidos:</h5>
+                    <div class="templates">
+                        <button onclick="carregarTemplate('select')" class="template-btn">
+                            SELECT Básico
+                        </button>
+                        <button onclick="carregarTemplate('insert')" class="template-btn">
+                            INSERT
+                        </button>
+                        <button onclick="carregarTemplate('update')" class="template-btn">
+                            UPDATE
+                        </button>
+                        <button onclick="carregarTemplate('joins')" class="template-btn">
+                            JOINs
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-section">
+                <div class="result-header">
+                    <h4><i class="fas fa-table"></i> Resultado</h4>
+                    <div class="result-info">
+                        <span id="row-count">0 linhas retornadas</span>
+                        <span id="query-time">Tempo: 0ms</span>
+                    </div>
+                </div>
+                <div class="result-wrapper">
+                    <div id="sql-result" class="sql-result">
+                        <div class="empty-result">
+                            <i class="fas fa-code"></i>
+                            <p>Execute um query para ver os resultados aqui</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-console">
+                    <h5>Console:</h5>
+                    <div id="console-output" class="console-output">
+                        > Aguardando execução...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exercícios -->
+    <section id="exercicios" class="section">
+        <h2 class="section-title">📝 Exercícios Práticos</h2>
+        <p class="section-subtitle">Teste seus conhecimentos com desafios reais</p>
+        <div class="text-center" style="margin: 20px 0;">
+            <a href="exercicios.html" class="btn btn-primary">
+                <i class="fas fa-arrow-right"></i> Ver Todos os Exercícios
+            </a>
+        </div>
+        
+        <div class="exercicios-container">
+            <div class="exercicio-card">
+                <div class="exercicio-header">
+                    <span class="dificuldade facil">Fácil</span>
+                    <span class="pontos">10 pontos</span>
+                </div>
+                <h4>Exercício 1: Criar Tabela de Produtos</h4>
+                <p>Crie uma tabela chamada 'produtos' com as seguintes colunas:</p>
+                <ul class="exercicio-requisitos">
+                    <li>id (chave primária auto-incremento)</li>
+                    <li>nome (máximo 100 caracteres)</li>
+                    <li>preço (com 2 casas decimais)</li>
+                    <li>estoque (número inteiro positivo)</li>
+                    <li>categoria (valores fixos: 'eletronicos', 'roupas', 'alimentos')</li>
+                </ul>
+                <div class="exercicio-acoes">
+                    <button onclick="mostrarSolucao(1)" class="btn-solucao">
+                        <i class="fas fa-lightbulb"></i> Ver Solução
+                    </button>
+                    <button onclick="testarExercicio(1)" class="btn-testar">
+                        <i class="fas fa-vial"></i> Testar Código
+                    </button>
+                </div>
+                <div id="solucao-1" class="solucao hidden">
+                    <pre><code class="sql">CREATE TABLE produtos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    preco DECIMAL(10,2),
+    estoque INT UNSIGNED DEFAULT 0,
+    categoria ENUM('eletronicos', 'roupas', 'alimentos')
+);</code></pre>
+                </div>
+            </div>
+
+            <div class="exercicio-card">
+                <div class="exercicio-header">
+                    <span class="dificuldade medio">Médio</span>
+                    <span class="pontos">20 pontos</span>
+                </div>
+                <h4>Exercício 2: Consulta com JOIN</h4>
+                <p>Dadas as tabelas 'pedidos' e 'clientes', escreva uma consulta que retorne:</p>
+                <ul class="exercicio-requisitos">
+                    <li>Nome do cliente</li>
+                    <li>Total de pedidos feitos</li>
+                    <li>Valor total gasto</li>
+                    <li>Apenas clientes com mais de 3 pedidos</li>
+                </ul>
+                <div class="exercicio-acoes">
+                    <button onclick="mostrarSolucao(2)" class="btn-solucao">
+                        <i class="fas fa-lightbulb"></i> Ver Solução
+                    </button>
+                    <button onclick="testarExercicio(2)" class="btn-testar">
+                        <i class="fas fa-vial"></i> Testar Código
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Referências -->
+    <section id="referencias" class="section bg-light">
+        <h2 class="section-title">📖 Referência Completa</h2>
+        
+        <div class="referencias-container">
+            <div class="search-box">
+                <input type="text" id="search-ref" placeholder="Buscar tipo de dado, função ou comando...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="ref-grid">
+                <!-- Tipos Numéricos -->
+                <div class="ref-category">
+                    <h3><i class="fas fa-calculator"></i> Tipos Numéricos</h3>
+                    <div class="ref-items">
+                        <div class="ref-item">
+                            <h5>INT / INTEGER</h5>
+                            <code>INT [UNSIGNED] [AUTO_INCREMENT]</code>
+                            <p>-2,147,483,648 a 2,147,483,647</p>
+                        </div>
+                        <div class="ref-item">
+                            <h5>DECIMAL(p, s)</h5>
+                            <code>DECIMAL(10, 2)</code>
+                            <p>Número exato com precisão (p) e escala (s)</p>
+                        </div>
+                        <div class="ref-item">
+                            <h5>FLOAT / DOUBLE</h5>
+                            <code>FLOAT, DOUBLE, REAL</code>
+                            <p>Números de ponto flutuante aproximados</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tipos de Texto -->
+                <div class="ref-category">
+                    <h3><i class="fas fa-font"></i> Tipos de Texto</h3>
+                    <div class="ref-items">
+                        <div class="ref-item">
+                            <h5>VARCHAR(n)</h5>
+                            <code>VARCHAR(255)</code>
+                            <p>String de tamanho variável (1-65,535 chars)</p>
+                        </div>
+                        <div class="ref-item">
+                            <h5>CHAR(n)</h5>
+                            <code>CHAR(10)</code>
+                            <p>String de tamanho fixo (mais rápido)</p>
+                        </div>
+                        <div class="ref-item">
+                            <h5>TEXT</h5>
+                            <code>TEXT, MEDIUMTEXT, LONGTEXT</code>
+                            <p>Para grandes volumes de texto</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data/Hora -->
+                <div class="ref-category">
+                    <h3><i class="fas fa-calendar-alt"></i> Data/Hora</h3>
+                    <div class="ref-items">
+                        <div class="ref-item">
+                            <h5>DATE</h5>
+                            <code>DATE</code>
+                            <p>Data sem hora: 'YYYY-MM-DD'</p>
+                        </div>
+                        <div class="ref-item">
+                            <h5>DATETIME</h5>
+                            <code>DATETIME</code>
+                            <p>Data com hora: 'YYYY-MM-DD HH:MM:SS'</p>
+                        </div>
+                        <div class="ref-item">
+                            <h5>TIMESTAMP</h5>
+                            <code>TIMESTAMP</code>
+                            <p>Auto-atualizável, timezone-aware</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="section">
+        <h2 class="section-title">🧠 Teste seus Conhecimentos</h2>
+        
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <span id="quiz-counter">Questão 1 de 5</span>
+                </div>
+                <div class="quiz-score">
+                    <span>Pontuação: <strong id="quiz-score">0</strong></span>
+                </div>
+            </div>
+            
+            <div class="quiz-question" id="quiz-question">
+                <h3 id="question-text">Qual tipo de dado deve ser usado para armazenar valores monetários?</h3>
+                <div class="quiz-options" id="quiz-options">
+                    <!-- Opções serão carregadas via JS -->
+                </div>
+            </div>
+            
+            <div class="quiz-actions">
+                <button id="btn-anterior" onclick="quizAnterior()" disabled>
+                    <i class="fas fa-arrow-left"></i> Anterior
+                </button>
+                <button id="btn-proxima" onclick="quizProxima()">
+                    Próxima <i class="fas fa-arrow-right"></i>
+                </button>
+                <button id="btn-enviar" onclick="enviarQuiz()" class="btn-primary hidden">
+                    Enviar Quiz
+                </button>
+            </div>
+            
+            <div id="quiz-feedback" class="quiz-feedback hidden">
+                <!-- Feedback será mostrado aqui -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-database"></i>
+                <h3>MySQL Academy</h3>
+                <p>Aprenda SQL de forma prática e interativa</p>
+            </div>
+            <div class="footer-links">
+                <h4>Recursos</h4>
+                <a href="index.html#aulas">Aulas</a>
+                <a href="playground.html">Playground</a>
+                <a href="exercicios.html">Exercícios</a>
+                <a href="referencias.html">Referências</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Contato</h4>
+                <p>Dúvidas ou sugestões?</p>
+                <a href="mailto:contato@mysqlacademy.com">contato@mysqlacademy.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MySQL Academy. Todos os direitos reservados.</p>
+            <p>Projeto educacional para aprendizado de MySQL</p>
+        </div>
+    </footer>
+
+    <!-- Botão Voltar ao Topo -->
+    <button id="backToTop" class="back-to-top" title="Voltar ao Topo">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
